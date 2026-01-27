@@ -28,7 +28,7 @@ class TransactionController extends Controller
 
     public function store(TransactionRequest $request)
     {
-        $transaction = $this->transactionService->createTransaction(request()->validated());
+        $transaction = $this->transactionService->createTransaction($request->validated());
         
         return response()->json([
             'message' => 'Transaction created successfully',

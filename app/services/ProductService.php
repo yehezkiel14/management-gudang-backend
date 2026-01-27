@@ -29,7 +29,7 @@ class ProductService
     public function create(array $data)
     {
         if (isset($data['thumbnail']) && $data['thumbnail'] instanceof UploadedFile) {
-            $data['thumbnail'] = $this->uploadPhoto($data['photo']);
+            $data['thumbnail'] = $this->uploadPhoto($data['thumbnail']);
         }
 
         return $this->productRepository->create($data);

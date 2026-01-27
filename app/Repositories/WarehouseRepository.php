@@ -11,13 +11,13 @@ class WarehouseRepository
     public function getAll(array $fields)
     {
         // ambil semua warehouse dengan field tertentu
-        return Warehouse::select($fields)->with(['products.category'])->latest()->paginate(10);
+        return Warehouse::with(['products'])->select($fields)->latest()->paginate(10);
     }
 
     public function getById(int $id, array $fields)
     {
         // ambil warehouse by id dengan field tertentu
-        return Warehouse::select($fields)->with(['products.category'])->findOrFail($id);
+        return Warehouse::with(['products.category'])->select($fields)->findOrFail($id);
     }
 
     public function create(array $data)
