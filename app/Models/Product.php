@@ -23,7 +23,7 @@ class Product extends Model
     // product ini dijual oleh berapa merchant / toko apa saja
     public function merchants()
     {
-        return $this->belongsToMany(Merchant::class, 'merchant_product')
+        return $this->belongsToMany(Merchant::class, 'merchant_products')
                     ->withPivot('stock')
                     ->withTimestamps();
     }

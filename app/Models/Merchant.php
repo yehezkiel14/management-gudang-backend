@@ -12,7 +12,7 @@ class Merchant extends Model
 
     use SoftDeletes;
 
-    protected $fillable = ['name', 'address', 'photo', 'phpne', 'keeper_id'];
+    protected $fillable = ['name', 'address', 'photo', 'phone', 'keeper_id'];
 
     // merchant ini dijaga oleh siapa
     public function keeper()
@@ -23,7 +23,7 @@ class Merchant extends Model
     // merchant ini menjual produk apa saja
     public function products()
     {
-        return $this->belongsToMany(Product::class, 'merchant_product')
+        return $this->belongsToMany(Product::class, 'merchant_products')
                     ->withPivot('stock')
                     ->withPivot('warehouse_id')
                     ->withTimestamps();

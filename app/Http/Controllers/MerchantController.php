@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\MerchantRequest;
 use App\Http\Resources\MerchantResource;
 use App\Services\MerchantService;
-use Illuminate\Container\Attributes\Auth;
+// use Illuminate\Container\Attributes\Auth;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class MerchantController extends Controller
 {
@@ -75,6 +76,7 @@ class MerchantController extends Controller
     public function getMyMerchantProfile()
     {
         $userId = Auth::id();
+
         try {
             $merchant = $this->merchantService->getByKeeperId($userId);
             return response()->json(new MerchantResource($merchant));

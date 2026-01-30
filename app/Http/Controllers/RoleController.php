@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\RoleRequest;
 use App\Http\Resources\RoleResource;
 use App\Services\RoleService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class RoleController extends Controller
@@ -29,11 +30,18 @@ class RoleController extends Controller
 
     public function show($id)
     {
-        $fields = ['id', 'name'];
+        try {
+            $fields = ['id', 'name'];
 
-        $role = $this->roleService->getById($id, $fields);
+            $role = $this->roleService->getById($id, $fields);
 
-        return response()->json(new RoleResource($role));
+            return response()->json(new RoleResource($role));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'Role not found'
+            ], 404);
+        }
+        
     }
 
     public function store(RoleRequest $request)
